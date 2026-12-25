@@ -54,7 +54,7 @@ VERIFICATION PASSED.
 | --- | :---: | --- |
 | Hồ sơ chuẩn và nguy cơ lần hai | 27 | 26 hồ sơ mẫu dùng chung và 1 ca cảnh báo hai học kỳ chính liên tiếp |
 | Thay đổi cấu hình quy tắc | 8 | Tắt/bật từng ngưỡng cảnh báo và phương pháp xác định năm học |
-| **Kiểm thử biên sát ngưỡng** | **5** | Điểm trung bình tích lũy đúng **3,0** (Vàng) / dưới 3,0 (Đỏ) cùng các mốc 3,5; 4,0; 4,5; điểm trung bình học kỳ **2,0 / 2,5**; nợ đúng **24 tín chỉ** (Đỏ) / **23 tín chỉ** (Cam); tỷ lệ rớt đúng **50%** (Vàng) / trên 50% (Đỏ); tính nhất quán ngưỡng Đỏ giữa các khóa D22–D25 |
+| **Kiểm thử biên sát ngưỡng** | **5** | Điểm trung bình tích lũy đúng **3,0** (Vàng) / dưới 3,0 (Đỏ) cùng các mốc 3,5; 4,0; 4,5; điểm trung bình học kỳ **2,0 / 2,5**; nợ đúng **24 tín chỉ** (Cam theo quy chế `> 24` hoặc Đỏ khi bật tùy chọn theo biểu mẫu [10], **25 tín chỉ** Đỏ); tỷ lệ rớt đúng **50%** (Vàng) / trên 50% (Đỏ); tính nhất quán ngưỡng Đỏ giữa các khóa D22–D25 |
 
 ## Thiết kế bộ 396 ca tổng hợp
 

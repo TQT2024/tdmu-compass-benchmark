@@ -15,6 +15,7 @@ void main() {
         terms,
     String cohort = 'D22',
     String degreeType = 'bachelor',
+    bool? debtThresholdInclusive,
   }) {
     final subjects = <String, Subject>{};
     final transcripts = <TranscriptWithSubject>[];
@@ -74,7 +75,7 @@ void main() {
       warningConfig: WarningConfigEntity.createDefaultPreset(
         cohort: cohort,
         degreeType: degreeType,
-      ),
+      ).copyWith(debtThresholdInclusive: debtThresholdInclusive),
       includeNextTermRisk: false,
     );
   }
@@ -275,13 +276,14 @@ void main() {
       );
     });
 
-    test('3. Nợ tín chỉ sát biên: 15, 16, 20, 21, 23, 24 TC', () {
-      AcademicWarningLevel debtLevelFor(int debt) {
+    test('3. Nợ tín chỉ sát biên: chế độ quy chế (>24) và biểu mẫu (>=24)', () {
+      AcademicWarningLevel debtLevelFor(int debt, {bool? inclusive}) {
         final courses = <(String, int, double)>[
           if (debt > 0) ('F1', debt, 4.0),
           ('P1', 10, 8.0),
         ];
         return evalTerms(
+          debtThresholdInclusive: inclusive,
           terms: [
             (year: '2023-2024', sem: 1, courses: courses),
             (year: '2023-2024', sem: 2, courses: [('P2', 10, 8.0)]),
@@ -289,12 +291,17 @@ void main() {
         ).debtLevel;
       }
 
-      expect(debtLevelFor(15), AcademicWarningLevel.safe);
-      expect(debtLevelFor(16), AcademicWarningLevel.warningYellow);
-      expect(debtLevelFor(20), AcademicWarningLevel.warningYellow);
-      expect(debtLevelFor(21), AcademicWarningLevel.warningOrange);
-      expect(debtLevelFor(23), AcademicWarningLevel.warningOrange);
-      expect(debtLevelFor(24), AcademicWarningLevel.warningRed);
+      // Quy chế QĐ 1774/475 (> 24 TC)
+      expect(debtLevelFor(15, inclusive: false), AcademicWarningLevel.safe);
+      expect(debtLevelFor(16, inclusive: false), AcademicWarningLevel.warningYellow);
+      expect(debtLevelFor(20, inclusive: false), AcademicWarningLevel.warningYellow);
+      expect(debtLevelFor(21, inclusive: false), AcademicWarningLevel.warningOrange);
+      expect(debtLevelFor(24, inclusive: false), AcademicWarningLevel.warningOrange);
+      expect(debtLevelFor(25, inclusive: false), AcademicWarningLevel.warningRed);
+
+      // Tùy chọn theo chú thích biểu mẫu [10] (>= 24 TC)
+      expect(debtLevelFor(23, inclusive: true), AcademicWarningLevel.warningOrange);
+      expect(debtLevelFor(24, inclusive: true), AcademicWarningLevel.warningRed);
     });
 
     test('4. Tỷ lệ tín chỉ rớt trong kỳ sát biên: 29%, 30%, 50%, 51%', () {
@@ -343,13 +350,38 @@ void main() {
         expect(
           evalTerms(
             cohort: cohort,
+            debtThresholdInclusive: false,
+            terms: [
+              (year: '2023-2024', sem: 1, courses: [('F1', 24, 4.0), ('P1', 10, 8.0)]),
+              (year: '2023-2024', sem: 2, courses: [('P2', 10, 8.0)]),
+            ],
+          ).debtLevel,
+          AcademicWarningLevel.warningOrange,
+          reason: 'cohort=$cohort debt 24 (>24 mode)',
+        );
+        expect(
+          evalTerms(
+            cohort: cohort,
+            debtThresholdInclusive: false,
+            terms: [
+              (year: '2023-2024', sem: 1, courses: [('F1', 25, 4.0), ('P1', 10, 8.0)]),
+              (year: '2023-2024', sem: 2, courses: [('P2', 10, 8.0)]),
+            ],
+          ).debtLevel,
+          AcademicWarningLevel.warningRed,
+          reason: 'cohort=$cohort debt 25 (>24 mode)',
+        );
+        expect(
+          evalTerms(
+            cohort: cohort,
+            debtThresholdInclusive: true,
             terms: [
               (year: '2023-2024', sem: 1, courses: [('F1', 24, 4.0), ('P1', 10, 8.0)]),
               (year: '2023-2024', sem: 2, courses: [('P2', 10, 8.0)]),
             ],
           ).debtLevel,
           AcademicWarningLevel.warningRed,
-          reason: 'cohort=$cohort debt 24',
+          reason: 'cohort=$cohort debt 24 (>=24 mode)',
         );
         expect(
           evalTerms(

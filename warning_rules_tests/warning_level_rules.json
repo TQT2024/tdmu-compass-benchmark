@@ -1,0 +1,12 @@
+{
+  "study_year_method": "max_credits_semesters",
+  "near_gpa_margin_scale10": 0.5,
+  "near_gpa_margin_scale4": 0.2,
+  "failed_credit_ratio_red_limit": 0.5,
+  "failed_credit_ratio_yellow_minimum": 0.3,
+  "raises_level": {
+    "gpa_near_threshold": true,
+    "load_out_of_range": false,
+    "attendance": false
+  }
+}

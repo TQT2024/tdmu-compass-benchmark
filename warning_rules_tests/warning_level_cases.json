@@ -1,0 +1,192 @@
+{
+  "description": "Hồ sơ mẫu khóa D22 cử nhân, cấu hình mặc định QĐ 1774, so ngưỡng theo hệ 10. Mỗi học phần ghi theo [mã, tín chỉ, điểm hệ 10], điểm null là đang học.",
+  "cases": [
+    {
+      "id": "an_toan",
+      "terms": [
+        {"year": "2023-2024", "semester": 2, "courses": [["A1", 3, 8.0], ["A2", 3, 8.0], ["A3", 3, 8.0], ["A4", 3, 8.0], ["A5", 3, 8.0]]}
+      ],
+      "expected": {"debt_credits": 0, "academic_year": 1, "debt": "safe", "gpa": "safe", "recent": "safe", "attendance": "unknown", "academic": "safe", "overall": "safe", "headline": "safe"}
+    },
+    {
+      "id": "no_15_tin_chi",
+      "terms": [
+        {"year": "2023-2024", "semester": 1, "courses": [["F1", 3, 4.0], ["F2", 3, 4.0], ["F3", 3, 4.0], ["F4", 3, 4.0], ["F5", 3, 4.0], ["P1", 3, 8.0], ["P2", 3, 8.0], ["P3", 3, 8.0]]},
+        {"year": "2023-2024", "semester": 2, "courses": [["A1", 3, 8.0], ["A2", 3, 8.0], ["A3", 3, 8.0], ["A4", 3, 8.0], ["A5", 3, 8.0]]}
+      ],
+      "expected": {"debt_credits": 15, "academic_year": 1, "debt": "safe", "gpa": "safe", "recent": "safe", "attendance": "unknown", "academic": "safe", "overall": "safe", "headline": "safe"}
+    },
+    {
+      "id": "no_16_tin_chi",
+      "terms": [
+        {"year": "2023-2024", "semester": 1, "courses": [["F1", 4, 4.0], ["F2", 4, 4.0], ["F3", 4, 4.0], ["F4", 4, 4.0], ["P1", 3, 8.0], ["P2", 3, 8.0], ["P3", 3, 8.0]]},
+        {"year": "2023-2024", "semester": 2, "courses": [["A1", 3, 8.0], ["A2", 3, 8.0], ["A3", 3, 8.0], ["A4", 3, 8.0], ["A5", 3, 8.0]]}
+      ],
+      "expected": {"debt_credits": 16, "academic_year": 1, "debt": "yellow", "gpa": "safe", "recent": "safe", "attendance": "unknown", "academic": "yellow", "overall": "yellow", "headline": "yellow"}
+    },
+    {
+      "id": "no_21_tin_chi",
+      "terms": [
+        {"year": "2023-2024", "semester": 1, "courses": [["F1", 3, 4.0], ["F2", 3, 4.0], ["F3", 3, 4.0], ["F4", 3, 4.0], ["F5", 3, 4.0], ["F6", 3, 4.0], ["F7", 3, 4.0], ["P1", 3, 8.0], ["P2", 3, 8.0], ["P3", 3, 8.0]]},
+        {"year": "2023-2024", "semester": 2, "courses": [["A1", 3, 8.0], ["A2", 3, 8.0], ["A3", 3, 8.0], ["A4", 3, 8.0], ["A5", 3, 8.0]]}
+      ],
+      "expected": {"debt_credits": 21, "academic_year": 1, "debt": "orange", "gpa": "safe", "recent": "safe", "attendance": "unknown", "academic": "orange", "overall": "orange", "headline": "orange"}
+    },
+    {
+      "id": "no_24_tin_chi",
+      "terms": [
+        {"year": "2023-2024", "semester": 1, "courses": [["F1", 3, 4.0], ["F2", 3, 4.0], ["F3", 3, 4.0], ["F4", 3, 4.0], ["F5", 3, 4.0], ["F6", 3, 4.0], ["F7", 3, 4.0], ["F8", 3, 4.0], ["P1", 3, 8.0], ["P2", 3, 8.0], ["P3", 3, 8.0]]},
+        {"year": "2023-2024", "semester": 2, "courses": [["A1", 3, 8.0], ["A2", 3, 8.0], ["A3", 3, 8.0], ["A4", 3, 8.0], ["A5", 3, 8.0]]}
+      ],
+      "expected": {"debt_credits": 24, "academic_year": 1, "debt": "red", "gpa": "safe", "recent": "safe", "attendance": "unknown", "academic": "red", "overall": "red", "headline": "red"}
+    },
+    {
+      "id": "diem_tich_luy_duoi_nguong",
+      "terms": [
+        {"year": "2023-2024", "semester": 1, "courses": [["F1", 3, 0.0], ["F2", 3, 0.0], ["F3", 3, 0.0], ["F4", 3, 0.0], ["F5", 3, 0.0]]},
+        {"year": "2023-2024", "semester": 2, "courses": [["A1", 3, 5.0], ["A2", 3, 5.0], ["A3", 3, 5.0], ["A4", 3, 5.0]]}
+      ],
+      "expected": {"debt_credits": 15, "academic_year": 1, "debt": "safe", "gpa": "red", "recent": "safe", "attendance": "unknown", "academic": "red", "overall": "red", "headline": "red"}
+    },
+    {
+      "id": "diem_tich_luy_sat_nguong",
+      "terms": [
+        {"year": "2023-2024", "semester": 1, "courses": [["F1", 3, 2.0], ["F2", 3, 2.0], ["F3", 3, 2.0], ["F4", 3, 2.0], ["F5", 3, 2.0]]},
+        {"year": "2023-2024", "semester": 2, "courses": [["A1", 3, 5.0], ["A2", 3, 5.0], ["A3", 3, 5.0], ["A4", 3, 5.0]]}
+      ],
+      "expected": {"debt_credits": 15, "academic_year": 1, "debt": "safe", "gpa": "yellow", "recent": "safe", "attendance": "unknown", "academic": "yellow", "overall": "yellow", "headline": "yellow"}
+    },
+    {
+      "id": "diem_hoc_ky_duoi_nguong",
+      "terms": [
+        {"year": "2023-2024", "semester": 1, "courses": [["P1", 3, 8.0], ["P2", 3, 8.0], ["P3", 3, 8.0], ["P4", 3, 8.0], ["P5", 3, 8.0], ["P6", 3, 8.0], ["P7", 3, 8.0], ["P8", 3, 8.0], ["P9", 3, 8.0], ["P10", 3, 8.0]]},
+        {"year": "2023-2024", "semester": 2, "courses": [["A1", 3, 2.0], ["A2", 3, 2.0], ["A3", 3, 2.0], ["A4", 3, 2.0], ["A5", 3, 2.0]]}
+      ],
+      "expected": {"debt_credits": 15, "academic_year": 1, "debt": "safe", "gpa": "safe", "recent": "red", "attendance": "unknown", "academic": "red", "overall": "red", "headline": "red"}
+    },
+    {
+      "id": "rot_qua_nua_tin_chi_trong_ky",
+      "terms": [
+        {"year": "2023-2024", "semester": 2, "courses": [["A1", 3, 4.0], ["A2", 3, 4.0], ["A3", 3, 4.0], ["A4", 3, 8.0], ["A5", 3, 8.0]]}
+      ],
+      "expected": {"debt_credits": 9, "academic_year": 1, "debt": "safe", "gpa": "safe", "recent": "red", "attendance": "unknown", "academic": "red", "overall": "red", "headline": "red"}
+    },
+    {
+      "id": "rot_mot_phan_trong_ky",
+      "terms": [
+        {"year": "2023-2024", "semester": 2, "courses": [["A1", 3, 4.0], ["A2", 3, 4.0], ["A3", 3, 8.0], ["A4", 3, 8.0], ["A5", 3, 8.0]]}
+      ],
+      "expected": {"debt_credits": 6, "academic_year": 1, "debt": "safe", "gpa": "safe", "recent": "yellow", "attendance": "unknown", "academic": "yellow", "overall": "yellow", "headline": "yellow"}
+    },
+    {
+      "id": "rot_duoi_30_phan_tram",
+      "terms": [{"year": "2023-2024", "semester": 2, "courses": [["A1", 2, 4], ["A2", 8, 8]]}],
+      "expected": {"debt_credits": 2, "academic_year": 1, "debt": "safe", "gpa": "safe", "recent": "safe", "attendance": "unknown", "academic": "safe", "overall": "safe", "headline": "safe"}
+    },
+    {
+      "id": "rot_dung_30_phan_tram",
+      "terms": [{"year": "2023-2024", "semester": 2, "courses": [["A1", 3, 4], ["A2", 7, 8], ["KTCH002", 2, 8]]}],
+      "expected": {"debt_credits": 3, "academic_year": 1, "debt": "safe", "gpa": "safe", "recent": "yellow", "attendance": "unknown", "academic": "yellow", "overall": "yellow", "headline": "yellow"}
+    },
+    {
+      "id": "rot_dung_50_phan_tram",
+      "terms": [{"year": "2023-2024", "semester": 2, "courses": [["A1", 5, 4], ["A2", 5, 8], ["KTCH002", 2, 4]]}],
+      "expected": {"debt_credits": 5, "academic_year": 1, "debt": "safe", "gpa": "safe", "recent": "yellow", "attendance": "unknown", "academic": "yellow", "overall": "yellow", "headline": "yellow"}
+    },
+    {
+      "id": "rot_tren_50_phan_tram",
+      "terms": [{"year": "2023-2024", "semester": 2, "courses": [["A1", 6, 4], ["A2", 4, 8], ["KTCH002", 2, 8]]}],
+      "expected": {"debt_credits": 6, "academic_year": 1, "debt": "safe", "gpa": "safe", "recent": "red", "attendance": "unknown", "academic": "red", "overall": "red", "headline": "red"}
+    },
+    {
+      "id": "ty_le_chua_xet_khi_con_mon_dang_hoc",
+      "terms": [{"year": "2023-2024", "semester": 2, "courses": [["A1", 6, 4], ["A2", 4, 8], ["P3", 2, null]]}],
+      "expected": {"debt_credits": 6, "academic_year": 1, "debt": "safe", "gpa": "safe", "recent": "safe", "attendance": "unknown", "academic": "safe", "overall": "safe", "headline": "safe"}
+    },
+    {
+      "id": "dang_ky_thieu_tin_chi",
+      "terms": [
+        {"year": "2023-2024", "semester": 2, "courses": [["A1", 2, 8.0], ["A2", 2, 8.0], ["A3", 2, 8.0]]}
+      ],
+      "expected": {"debt_credits": 0, "academic_year": 1, "debt": "safe", "gpa": "safe", "recent": "safe", "attendance": "unknown", "academic": "safe", "overall": "safe", "headline": "safe"}
+    },
+    {
+      "id": "dang_ky_vuot_tin_chi",
+      "terms": [
+        {"year": "2023-2024", "semester": 2, "courses": [["A1", 3, 8.0], ["A2", 3, 8.0], ["A3", 3, 8.0], ["A4", 3, 8.0], ["A5", 3, 8.0], ["A6", 3, 8.0], ["A7", 3, 8.0], ["A8", 3, 8.0], ["A9", 3, 8.0]]}
+      ],
+      "expected": {"debt_credits": 0, "academic_year": 1, "debt": "safe", "gpa": "safe", "recent": "safe", "attendance": "unknown", "academic": "safe", "overall": "safe", "headline": "safe"}
+    },
+    {
+      "id": "thieu_tin_chi_kem_rot_mot_phan",
+      "terms": [
+        {"year": "2023-2024", "semester": 2, "courses": [["A1", 2, 4.0], ["A2", 2, 8.0], ["A3", 2, 8.0]]}
+      ],
+      "expected": {"debt_credits": 2, "academic_year": 1, "debt": "safe", "gpa": "safe", "recent": "yellow", "attendance": "unknown", "academic": "yellow", "overall": "yellow", "headline": "yellow"}
+    },
+    {
+      "id": "chuyen_can_khong_dat_hoc_vu_an_toan",
+      "terms": [
+        {"year": "2023-2024", "semester": 2, "courses": [["A1", 3, 8.0], ["A2", 3, 8.0], ["A3", 3, 8.0], ["A4", 3, 8.0], ["A5", 3, 8.0]]}
+      ],
+      "attendance": [{"code": "C1", "total_periods": 30, "absent_unexcused": 9, "eligibility": "not_eligible"}],
+      "expected": {"debt_credits": 0, "academic_year": 1, "debt": "safe", "gpa": "safe", "recent": "safe", "attendance": "critical", "academic": "safe", "overall": "safe", "headline": "safe"}
+    },
+    {
+      "id": "chuyen_can_khong_dat_no_vang",
+      "terms": [
+        {"year": "2023-2024", "semester": 1, "courses": [["F1", 4, 4.0], ["F2", 4, 4.0], ["F3", 4, 4.0], ["F4", 4, 4.0], ["P1", 3, 8.0], ["P2", 3, 8.0], ["P3", 3, 8.0]]},
+        {"year": "2023-2024", "semester": 2, "courses": [["A1", 3, 8.0], ["A2", 3, 8.0], ["A3", 3, 8.0], ["A4", 3, 8.0], ["A5", 3, 8.0]]}
+      ],
+      "attendance": [{"code": "C1", "total_periods": 30, "absent_unexcused": 9, "eligibility": "not_eligible"}],
+      "expected": {"debt_credits": 16, "academic_year": 1, "debt": "yellow", "gpa": "safe", "recent": "safe", "attendance": "critical", "academic": "yellow", "overall": "yellow", "headline": "yellow"}
+    },
+    {
+      "id": "chuyen_can_khong_dat_no_cam",
+      "terms": [
+        {"year": "2023-2024", "semester": 1, "courses": [["F1", 3, 4.0], ["F2", 3, 4.0], ["F3", 3, 4.0], ["F4", 3, 4.0], ["F5", 3, 4.0], ["F6", 3, 4.0], ["F7", 3, 4.0], ["P1", 3, 8.0], ["P2", 3, 8.0], ["P3", 3, 8.0]]},
+        {"year": "2023-2024", "semester": 2, "courses": [["A1", 3, 8.0], ["A2", 3, 8.0], ["A3", 3, 8.0], ["A4", 3, 8.0], ["A5", 3, 8.0]]}
+      ],
+      "attendance": [{"code": "C1", "total_periods": 30, "absent_unexcused": 9, "eligibility": "not_eligible"}],
+      "expected": {"debt_credits": 21, "academic_year": 1, "debt": "orange", "gpa": "safe", "recent": "safe", "attendance": "critical", "academic": "orange", "overall": "orange", "headline": "orange"}
+    },
+    {
+      "id": "chuyen_can_can_chu_y",
+      "terms": [
+        {"year": "2023-2024", "semester": 2, "courses": [["A1", 3, 8.0], ["A2", 3, 8.0], ["A3", 3, 8.0], ["A4", 3, 8.0], ["A5", 3, 8.0]]}
+      ],
+      "attendance": [{"code": "C1", "total_periods": 30, "absent_unexcused": 6, "eligibility": "at_risk"}],
+      "expected": {"debt_credits": 0, "academic_year": 1, "debt": "safe", "gpa": "safe", "recent": "safe", "attendance": "warning", "academic": "safe", "overall": "safe", "headline": "safe"}
+    },
+    {
+      "id": "nam_hoc_cao_hon_theo_so_hoc_ky",
+      "terms": [
+        {"year": "2022-2023", "semester": 1, "courses": [["B1", 3, 5.0]]},
+        {"year": "2022-2023", "semester": 2, "courses": [["B2", 3, 5.0]]},
+        {"year": "2023-2024", "semester": 1, "courses": [["B3", 3, 5.0]]},
+        {"year": "2023-2024", "semester": 2, "courses": [["F1", 3, 2.0]]},
+        {"year": "2024-2025", "semester": 1, "courses": [["F2", 3, 2.5]]},
+        {"year": "2024-2025", "semester": 2, "courses": [["F3", 3, 2.5]]},
+        {"year": "2025-2026", "semester": 1, "courses": [["A1", 3, 5.0], ["A2", 3, 5.0], ["A3", 3, 5.0], ["A4", 3, 5.0]]}
+      ],
+      "expected": {"debt_credits": 9, "academic_year": 4, "debt": "safe", "gpa": "red", "recent": "safe", "attendance": "unknown", "academic": "red", "overall": "red", "headline": "red"}
+    },
+    {
+      "id": "mon_no_da_hoc_bu_bang_mon_tuong_duong",
+      "terms": [
+        {"year": "2023-2024", "semester": 1, "courses": [["F1", 4, 4.0], ["F2", 4, 4.0], ["F3", 4, 4.0], ["F4", 4, 4.0], ["P1", 3, 8.0], ["P2", 3, 8.0], ["P3", 3, 8.0]]},
+        {"year": "2023-2024", "semester": 2, "courses": [["N1", 4, 8.0], ["A2", 3, 8.0], ["A3", 3, 8.0], ["A4", 3, 8.0], ["A5", 3, 8.0]]}
+      ],
+      "equivalents": [{"old": "F1", "new": "N1"}],
+      "expected": {"debt_credits": 12, "academic_year": 1, "debt": "safe", "gpa": "safe", "recent": "safe", "attendance": "unknown", "academic": "safe", "overall": "safe", "headline": "safe"}
+    },
+    {
+      "id": "chua_co_diem",
+      "terms": [
+        {"year": "2023-2024", "semester": 2, "courses": [["A1", 3, null], ["A2", 3, null], ["A3", 3, null]]}
+      ],
+      "expected": {"debt_credits": 0, "academic_year": 1, "debt": "safe", "gpa": "safe", "recent": "safe", "attendance": "unknown", "academic": "safe", "overall": "safe", "headline": "safe"}
+    },
+    {"id": "mon_thuong_dat_bang_diem_dt", "terms": [{"year": "2023-2024", "semester": 2, "courses": [["A1", 3, 8.0], ["A2", 3, 8.0], ["A3", 3, 8.0], ["A4", 3, 8.0], ["M1", 3, null, "DT"]]}], "expected": {"debt_credits": 0, "academic_year": 1, "debt": "safe", "gpa": "safe", "recent": "safe", "attendance": "unknown", "academic": "safe", "overall": "safe", "headline": "safe"}}
+  ]
+}

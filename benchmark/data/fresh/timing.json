@@ -1,0 +1,16 @@
+{
+  "cases": 396,
+  "plannerDartVmMs": {
+    "median": 1.7475,
+    "p95": 36.37975,
+    "max": 483.783,
+    "totalSeconds": 4.500866
+  },
+  "cpSatPythonMsIncludingModel": {
+    "median": 41.53395000139426,
+    "p95": 316.4058500015017,
+    "max": 1256.8696000016644,
+    "totalSeconds": 36.90728179994767
+  },
+  "note": "Same machine, back to back. CP-SAT: one worker, 3 s limit. Planner: median of three runs."
+}
